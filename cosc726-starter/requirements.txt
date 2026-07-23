@@ -1,0 +1,13 @@
+# COSC726 pinned dependencies.
+# Do NOT upgrade these mid-term: a pinned environment is what makes your work
+# reproducible for a marker, and CI installs exactly this file.
+
+# --- testing & code quality (used from Week 1) ---
+pytest==9.1.1
+ruff==0.15.22
+
+# --- configuration (used from Week 2, when endpoints become optional) ---
+python-dotenv==1.2.2
+
+# Weeks 1-4 run on the Python standard library alone. Later weeks add
+# dependencies here; when they do, re-pin and re-run the smoke test.

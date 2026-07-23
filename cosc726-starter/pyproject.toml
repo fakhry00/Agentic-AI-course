@@ -1,0 +1,21 @@
+# Shared tool configuration. CI uses exactly these settings, so `ruff check .`
+# and `pytest -q` on your machine give the same verdict as the pipeline.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = [".venv", "venv", "__pycache__", ".ipynb_checkpoints"]
+
+[tool.ruff.lint]
+# Deliberately a small, teachable rule set:
+#   E/W pycodestyle · F pyflakes (real bugs) · I import order
+#   B  flake8-bugbear (likely mistakes) · UP pyupgrade (modern syntax)
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = [
+    "E501",  # long lines: reported by the formatter, not worth failing CI over
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-q"
